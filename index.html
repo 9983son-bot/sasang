@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>사상체질 테스트</title>
+    <style>
+        /* CSS 스타일링 */
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            background: #fff;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            width: 100%;
+        }
+        h1, h2 {
+            text-align: center;
+            color: #2c3e50;
+        }
+        .question-box {
+            margin-bottom: 25px;
+            padding: 20px;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+        }
+        .question-box h3 {
+            margin-top: 0;
+            color: #34495e;
+            font-size: 1.2em;
+        }
+        .option-label {
+            display: block;
+            background-color: #e8f0fe;
+            border-radius: 5px;
+            padding: 12px;
+            margin: 8px 0;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .option-label:hover {
+            background-color: #d1e0fc;
+        }
+        .option-label input[type="radio"] {
+            margin-right: 10px;
+        }
+        #submit-button {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            font-size: 1.1em;
+            color: #fff;
+            background-color: #3498db;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        #submit-button:hover {
+            background-color: #2980b9;
+        }
+        #result-box {
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 8px;
+            background-color: #ecf0f1;
+            display: none; /* 초기에는 숨김 */
+        }
+        .result-content {
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>사상체질 테스트</h1>
+    <p style="text-align: center; color: #7f8c8d;">※ 이 테스트는 재미로 하는 것이며, 정확한 진단은 전문가와 상담하세요.</p>
+    
+    <form id="sasang-test-form">
+        <div class="question-box">
+            <h3>1. 신체적 특징은?</h3>
+            <label class="option-label"><input type="radio" name="q1" value="A"> A. 몸집이 크고 체격이 듬직하며, 하체가 튼튼한 편이다.</label>
+            <label class="option-label"><input type="radio" name="q1" value="B"> B. 상체가 발달하고 어깨가 넓지만, 하체가 비교적 약한 편이다.</label>
+            <label class="option-label"><input type="radio" name="q1" value="C"> C. 키가 크고 마른 편이며, 목이 길고 가늘다.</label>
+            <label class="option-label"><input type="radio" name="q1" value="D"> D. 얼굴이 둥근 편이고 체구가 작은 편이며, 손발이 가늘다.</label>
+        </div>
+
+        <div class="question-box">
+            <h3>2. 성격 및 심리 상태는?</h3>
+            <label class="option-label"><input type="radio" name="q2" value="A"> A. 평소 느긋하고 인내심이 강하며, 좀처럼 화를 내지 않는다.</label>
+            <label class="option-label"><input type="radio" name="q2" value="B"> B. 행동이 민첩하고 열정적이며, 새로운 일을 시도하는 것을 좋아한다.</label>
+            <label class="option-label"><input type="radio" name="q2" value="C"> C. 생각이 많고 조심성이 많아 결단력이 부족한 편이다.</label>
+            <label class="option-label"><input type="radio" name="q2" value="D"> D. 감수성이 풍부하고 외향적이며, 사람들과 어울리는 것을 좋아한다.</label>
+        </div>
+
+        <div class="question-box">
+            <h3>3. 식습관 및 소화 상태는?</h3>
+            <label class="option-label"><input type="radio" name="q3" value="A"> A. 소화력이 좋고 식성이 왕성하여 고기를 즐겨 먹는 편이다.</label>
+            <label class="option-label"><input type="radio" name="q3" value="B"> B. 매운 음식이나 기름진 음식을 먹으면 속이 불편할 때가 많다.</label>
+            <label class="option-label"><input type="radio" name="q3" value="C"> C. 소식하는 편이며, 찬 음식이나 밀가루 음식을 먹으면 소화가 잘 안 된다.</label>
+            <label class="option-label"><input type="radio" name="q3" value="D"> D. 특별히 가리지 않고 잘 먹는 편이며, 채소나 해산물을 좋아한다.</label>
+        </div>
+
+        <div class="question-box">
+            <h3>4. 질병 및 건강 문제는?</h3>
+            <label class="option-label"><input type="radio" name="q4" value="A"> A. 평소 건강하고 잔병치레가 적은 편이다.</label>
+            <label class="option-label"><input type="radio" name="q4" value="B"> B. 열이 많은 편이라서 두통이나 고혈압에 취약할 수 있다.</label>
+            <label class="option-label"><input type="radio" name="q4" value="C"> C. 신경이 예민해지면 소화불량이나 신경성 질환이 자주 생긴다.</label>
+            <label class="option-label"><input type="radio" name="q4" value="D"> D. 몸이 차가운 편이라서 감기에 잘 걸리거나 손발이 차다.</label>
+        </div>
+
+        <button type="button" id="submit-button">결과 보기</button>
+    </form>
+
+    <div id="result-box">
+        <div class="result-content">
+            <h2 id="result-title"></h2>
+            <p id="result-description"></p>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.getElementById('submit-button').addEventListener('click', function() {
+        const answers = document.querySelectorAll('input[type="radio"]:checked');
+        const totalQuestions = document.querySelectorAll('.question-box').length;
+
+        if (answers.length !== totalQuestions) {
+            alert("모든 질문에 답변해주세요!");
+            return;
+        }
+
+        const scores = { 'A': 0, 'B': 0, 'C': 0, 'D': 0 };
+        answers.forEach(answer => {
+            scores[answer.value]++;
+        });
+
+        let maxScore = 0;
+        let resultType = '';
+        for (const type in scores) {
+            if (scores[type] > maxScore) {
+                maxScore = scores[type];
+                resultType = type;
+            }
+        }
+
+        displayResult(resultType);
+    });
+
+    function displayResult(type) {
+        const resultTitle = document.getElementById('result-title');
+        const resultDescription = document.getElementById('result-description');
+        const resultBox = document.getElementById('result-box');
+
+        let titleText = '';
+        let descriptionText = '';
+
+        switch (type) {
+            case 'A':
+                titleText = "당신은 태음인입니다.";
+                descriptionText = "간 기능이 좋고 폐 기능이 약한 편입니다. 건강 관리를 위해 호흡기 질환에 유의하고, 맵고 기름진 음식보다는 채소와 해산물 위주로 식사하는 것이 좋습니다.";
+                break;
+            case 'B':
+                titleText = "당신은 소양인입니다.";
+                descriptionText = "비장 기능이 강하고 신장 기능이 약한 편입니다. 열이 많은 체질이므로, 차가운 성질의 음식을 먹고, 스트레스 관리에 신경 쓰는 것이 좋습니다.";
+                break;
+            case 'C':
+                titleText = "당신은 소음인입니다.";
+                descriptionText = "위장 기능이 약하고 신장 기능이 강한 편입니다. 소화가 잘 되지 않는 찬 음식을 피하고, 따뜻한 음식을 섭취하여 몸을 따뜻하게 유지하는 것이 중요합니다.";
+                break;
+            case 'D':
+                titleText = "당신은 태양인입니다.";
+                descriptionText = "폐 기능이 좋고 간 기능이 약한 편입니다. 채소와 해산물 등 담백한 음식을 주로 먹고, 과도한 스트레스를 피하며 편안한 마음을 갖는 것이 좋습니다.";
+                break;
+            default:
+                titleText = "결과를 찾을 수 없습니다.";
+                descriptionText = "모든 질문에 정확하게 답변했는지 확인해주세요.";
+        }
+
+        resultTitle.textContent = titleText;
+        resultDescription.textContent = descriptionText;
+        resultBox.style.display = 'block';
+    }
+</script>
+
+</body>
+</html>
